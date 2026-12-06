@@ -38,7 +38,7 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 
 <h2>3. 認証情報の管理方法</h2>
 <ul>
-<li>Pinterestのアクセストークンとリフレッシュトークンは、運営者のパソコン内の専用フォルダに、Windowsのデータ保護機能（DPAPI）で暗号化して保存します。保存したWindowsユーザーのみが復号でき、ファイルを他のユーザーや他のパソコンへ持ち出しても読めません。クラウド同期の対象外とし、ソースコード管理（Git）にも含めません。</li>
+<li>Pinterestのアクセストークンとリフレッシュトークンは、運営者のパソコン内の専用フォルダに、Windowsのデータ保護機能（DPAPI）で暗号化して保存します。保存したWindowsユーザーの権限でのみ復号できます。ファイルを他のユーザーや他のパソコンへ持ち出しても読めません。ただし、同じWindowsユーザーで動作するプログラムからは復号できるため、このパソコンのセキュリティ対策も行います。クラウド同期の対象外とし、ソースコード管理（Git）にも含めません。</li>
 <li>アプリのIDとシークレットも、同じ方法で暗号化して保存し、ソースコードには記述しません。</li>
 <li>動作ログには、トークンやシークレットを出力しないようにマスク処理をしています。</li>
 <li>認証情報は公開しません。第三者に渡すことも、他者に使わせることもありません。</li>
@@ -58,6 +58,19 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 <li>保存期間：運営者が削除するまで保存します。ログは容量の上限でファイルが順に入れ替わり、データベースのバックアップは直近14世代を超えると古いものから削除されます。</li>
 <li>削除方法：運営者がパソコン内のトークンファイル、データベース、ログ、バックアップを削除します。Pinterest側の連携は、運営者がPinterestのアカウント設定から、このアプリへのアクセス許可を取り消すことで解除できます。</li>
 <li>このアプリには、トークンをPinterestへ送って失効させる機能は実装していません。</li>
+</ul>
+
+<h2>データの削除と削除要求への対応</h2>
+<ul>
+<li>削除要求、同意の撤回、契約の終了、利用目的の消滅などがあった場合は、不当な遅滞なく、遅くとも30日以内に、対象のデータ（認証情報、データベース、ログ、バックアップ、一時ファイルを含む）を削除します。この30日は、通常のデータ保存を認める期間ではありません。</li>
+<li>Pinterestから求められた場合は、10営業日以内に削除の証明を提出します。削除の際は、日時と区分ごとの件数だけを記した記録（データの内容は含みません）を作成します。</li>
+<li>認証情報の漏えいなどが疑われる場合は、直ちにPinterestのアカウント設定でアクセス許可を取り消し、アプリのシークレットを再発行し、必要な通知と是正を行います。</li>
+</ul>
+
+<h2>AIツールの利用について</h2>
+<ul>
+<li>Pinterestから取得したデータを、人工知能・機械学習モデルの学習、微調整、改善、開発に利用しません。</li>
+<li>プログラムの開発・保守にAIのコーディング支援ツールを使用しますが、Pinterestから取得したデータ、APIの応答、認証情報、非公開情報は、そのツールや外部のAIサービスへ送信しません。Pinterest APIとの通信は、運営者のパソコン上のプログラムが直接行います。</li>
 </ul>
 
 <h2>5. 第三者への提供</h2>
@@ -88,6 +101,6 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 It reads the authorizing account's username, the board name/ID and the pins on the target board (used only at that moment to avoid duplicate posts; this Pinterest API data is not stored), and creates pins.
 Other data (the operator's own sticker information, posting status, logs) is stored only on the operator's own computer. Access tokens are kept in a local file encrypted with Windows DPAPI (readable only by the same Windows user) and are not published or shared. Every pin is reviewed and approved by the operator before it can be published; the program only performs the publishing at scheduled times.
 No data is sold or shared with third parties, and Pinterest data is not used for advertising or for training AI models.
-Access can be revoked at any time from the Pinterest account settings. Contact: via the operator's Pinterest profile above.</p>
+Data is deleted without undue delay and within 30 days of a deletion request, withdrawal of consent, or when the purpose ends (including backups, logs and temporary files), and proof of deletion is provided to Pinterest on request. No Pinterest data, API responses or credentials are sent to AI coding tools or external AI services, and Pinterest data is not used to train or improve AI models; the program talks to the Pinterest API directly from the operator's computer. Access can be revoked at any time from the Pinterest account settings. Contact: via the operator's Pinterest profile above.</p>
 </body>
 </html>
