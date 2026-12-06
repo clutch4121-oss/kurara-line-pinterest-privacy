@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー | Kurara スタンプ投稿管理</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.8;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}
+li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>プライバシーポリシー</h1>
+<p>アプリ名：Kurara スタンプ投稿管理<br>運営者：くらら（個人のLINEスタンプクリエイター）<br>最終更新日：2026年12月6日</p>
+
+<p class="note">このアプリは、運営者本人が自分のPinterestアカウントに、自分が制作したLINEスタンプの紹介ピンを投稿するための個人用ツールです。
+一般公開や第三者への提供はしておらず、運営者以外のPinterestユーザーの情報は取得・保存しません。</p>
+
+<h2>1. 取得するデータ</h2>
+<p>運営者自身がPinterestで認可した場合に限り、Pinterest APIを通じて次のデータにアクセスします。</p>
+<ul>
+<li>アカウント情報：認可したアカウントのユーザー名（投稿先が運営者本人のアカウントであることの確認のため）</li>
+<li>ボード情報：ボードの名前とID（投稿先ボードの確認のため）</li>
+<li>ピン情報：運営者自身の投稿先ボードにあるピンのID、タイトル、リンク先URL、画像のURL、作成日時（同じ作品を重複して投稿しないための照合のため）</li>
+</ul>
+<p>あわせて、LINE STOREの公開ページ（商品名、説明文、価格、商品ID、販売ページURL）から、運営者自身の作品の販売状況を確認します（1日1回）。ログインが必要な情報は取得しません。</p>
+<p>運営者以外のユーザーのメッセージ、フォロワー、個人情報、パスワードは取得しません。Pinterestへのログインはpinterest.comの公式ログイン画面で行われ、このアプリがパスワードを受け取ることはありません。</p>
+
+<h2>2. データの利用目的</h2>
+<ul>
+<li>運営者のボードに、運営者自身のLINEスタンプの紹介ピン（画像、タイトル、説明文、販売ページへのリンク、代替テキスト）を作成するため。投稿するピンは、運営者が内容を1件ずつ確認して承認したものだけです（複数件をまとめて承認する場合も、事前に書き出した各ピンの内容を確認したものに限ります）。承認後に内容が変わったピンは、再承認するまで投稿しません。投稿の日時（12:00と20:00）は、承認済みのピンについてのみ自動で実行します</li>
+<li>すでに投稿済みの作品を再投稿しないよう、投稿履歴と照合するため</li>
+<li>投稿の成否を記録し、エラー時に原因を確認するため</li>
+</ul>
+<p>Pinterestから取得したデータを、広告、データの販売、人工知能・機械学習モデルの学習などには利用しません。</p>
+
+<h2>3. 認証情報の管理方法</h2>
+<ul>
+<li>Pinterestのアクセストークンとリフレッシュトークンは、運営者のパソコン内の専用フォルダに、Windowsのデータ保護機能（DPAPI）で暗号化して保存します。保存したWindowsユーザーのみが復号でき、ファイルを他のユーザーや他のパソコンへ持ち出しても読めません。クラウド同期の対象外とし、ソースコード管理（Git）にも含めません。</li>
+<li>アプリのIDとシークレットも、同じ方法で暗号化して保存し、ソースコードには記述しません。</li>
+<li>動作ログには、トークンやシークレットを出力しないようにマスク処理をしています。</li>
+<li>認証情報は公開しません。第三者に渡すことも、他者に使わせることもありません。</li>
+</ul>
+
+<h2>4. データの保存・削除方法</h2>
+<ul>
+<li>保存先：運営者のパソコン内のみです（作品情報と投稿履歴のデータベース、ログ、バックアップ）。外部のサーバーやクラウドには送信・保存しません。</li>
+<li>保存期間：運営者が削除するまで保存します。ログは容量の上限でファイルが順に入れ替わり、データベースのバックアップは直近14世代を超えると古いものから削除されます。</li>
+<li>削除方法：運営者がパソコン内のトークンファイル、データベース、ログ、バックアップを削除します。Pinterest側の連携は、運営者がPinterestのアカウント設定から、このアプリへのアクセス許可を取り消すことで解除できます。</li>
+<li>このアプリには、トークンをPinterestへ送って失効させる機能は実装していません。</li>
+</ul>
+
+<h2>5. 第三者への提供</h2>
+<p>取得したデータを、第三者に提供、販売、共有することはありません。データのやり取りは、Pinterest（ピンの作成と、運営者自身のボード情報の取得）と、LINE STORE（公開ページの閲覧）のみです。</p>
+
+<h2>6. Pinterest APIの利用</h2>
+<ul>
+<li>Pinterestの公式API（バージョン5）のみを使用します。非公式のAPIやブラウザの自動操作は使用しません。</li>
+<li>要求する権限（スコープ）は、ユーザー情報の読み取り、ボードの読み取り、ピンの読み取り、ピンの作成です。</li>
+<li>Pinterestのデベロッパーガイドライン、API利用規約、Pinterestのプライバシーポリシーに従って利用します。</li>
+<li>APIの利用制限に達した場合は、その時点で処理を中止し、制限を回避する動作はしません。</li>
+</ul>
+
+<h2>7. 子どものデータ</h2>
+<p>このアプリは13歳未満の子どもを対象としておらず、子どものデータを意図的に取得しません。</p>
+
+<h2>8. 本ポリシーの変更</h2>
+<p>内容を変更する場合は、このページを更新し、最終更新日を改めます。</p>
+
+<h2>9. お問い合わせ</h2>
+<p>お問い合わせは、運営者のPinterestプロフィール
+（<a href="https://jp.pinterest.com/kurarastamp/">https://jp.pinterest.com/kurarastamp/</a>）
+または、LINE STOREの作者ページ
+（<a href="https://store.line.me/stickershop/author/6723761/ja">https://store.line.me/stickershop/author/6723761/ja</a>）から、運営者「くらら」宛にお願いします。</p>
+
+<h2>English summary</h2>
+<p>This is a personal tool used only by its operator ("Kurara") to publish pins about the operator's own LINE stickers to the operator's own Pinterest account, using the official Pinterest API v5.
+It reads the authorizing account's username, board names/IDs, and the pins on the target board (to avoid duplicate posts), and creates pins.
+Data is stored only on the operator's own computer. Access tokens are kept in a local file encrypted with Windows DPAPI (readable only by the same Windows user) and are not published or shared. Every pin is reviewed and approved by the operator before it can be published; the program only performs the publishing at scheduled times.
+No data is sold or shared with third parties, and Pinterest data is not used for advertising or for training AI models.
+Access can be revoked at any time from the Pinterest account settings. Contact: via the operator's Pinterest profile above.</p>
+</body>
+</html>
