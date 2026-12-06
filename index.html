@@ -21,9 +21,10 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 <p>運営者自身がPinterestで認可した場合に限り、Pinterest APIを通じて次のデータにアクセスします。</p>
 <ul>
 <li>アカウント情報：認可したアカウントのユーザー名（投稿先が運営者本人のアカウントであることの確認のため）</li>
-<li>ボード情報：ボードの名前とID（投稿先ボードの確認のため）</li>
-<li>ピン情報：運営者自身の投稿先ボードにあるピンのID、タイトル、リンク先URL、画像のURL、作成日時（同じ作品を重複して投稿しないための照合のため）</li>
+<li>ボード情報：ボードの名前とID（投稿先ボードの確認のため。投稿のたびにAPIで確認します）</li>
+<li>ピン情報：運営者自身の投稿先ボードにあるピンのタイトル、リンク先URL、画像（同じ作品を重複して投稿しないための照合のため）</li>
 </ul>
+<p>これらはPinterestのAPIから取得した時点で照合にだけ使い、<strong>保存しません</strong>（ピンの画像は照合のために一時的に取得し、照合後すぐに削除します）。Pinterestのデベロッパーガイドラインに従い、必要なたびにAPIを呼び出します。</p>
 <p>あわせて、LINE STOREの公開ページ（商品名、説明文、価格、商品ID、販売ページURL）から、運営者自身の作品の販売状況を確認します（1日1回）。ログインが必要な情報は取得しません。</p>
 <p>運営者以外のユーザーのメッセージ、フォロワー、個人情報、パスワードは取得しません。Pinterestへのログインはpinterest.comの公式ログイン画面で行われ、このアプリがパスワードを受け取ることはありません。</p>
 
@@ -45,7 +46,15 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 
 <h2>4. データの保存・削除方法</h2>
 <ul>
-<li>保存先：運営者のパソコン内のみです（作品情報と投稿履歴のデータベース、ログ、バックアップ）。外部のサーバーやクラウドには送信・保存しません。</li>
+<li>保存しないもの：Pinterest APIから取得した情報（ボードのIDと名前、ピンのID・タイトル・リンク・画像URL・画像など）は保存しません。</li>
+<li>保存するもの（運営者のパソコン内のみ）：
+  <ul>
+  <li>運営者自身の作品情報（LINE STOREの公開ページにある商品名、説明文、商品ID、販売ページURL、販売状況）</li>
+  <li>各作品がPinterestへ投稿済みかどうかの状態と日時、投稿内容の承認記録</li>
+  <li>動作ログ（実行結果とエラーメッセージ。トークンやシークレットはマスクして出力しません）</li>
+  <li>暗号化した認証情報（トークンなど。3. を参照）</li>
+  </ul></li>
+<li>外部のサーバーやクラウドには、保存も送信もしません（Pinterestへのピン投稿を除く）。</li>
 <li>保存期間：運営者が削除するまで保存します。ログは容量の上限でファイルが順に入れ替わり、データベースのバックアップは直近14世代を超えると古いものから削除されます。</li>
 <li>削除方法：運営者がパソコン内のトークンファイル、データベース、ログ、バックアップを削除します。Pinterest側の連携は、運営者がPinterestのアカウント設定から、このアプリへのアクセス許可を取り消すことで解除できます。</li>
 <li>このアプリには、トークンをPinterestへ送って失効させる機能は実装していません。</li>
@@ -76,8 +85,8 @@ li{margin:.3rem 0}.note{background:#f6f6f6;padding:.6rem 1rem;border-radius:6px}
 
 <h2>English summary</h2>
 <p>This is a personal tool used only by its operator ("Kurara") to publish pins about the operator's own LINE stickers to the operator's own Pinterest account, using the official Pinterest API v5.
-It reads the authorizing account's username, board names/IDs, and the pins on the target board (to avoid duplicate posts), and creates pins.
-Data is stored only on the operator's own computer. Access tokens are kept in a local file encrypted with Windows DPAPI (readable only by the same Windows user) and are not published or shared. Every pin is reviewed and approved by the operator before it can be published; the program only performs the publishing at scheduled times.
+It reads the authorizing account's username, the board name/ID and the pins on the target board (used only at that moment to avoid duplicate posts; this Pinterest API data is not stored), and creates pins.
+Other data (the operator's own sticker information, posting status, logs) is stored only on the operator's own computer. Access tokens are kept in a local file encrypted with Windows DPAPI (readable only by the same Windows user) and are not published or shared. Every pin is reviewed and approved by the operator before it can be published; the program only performs the publishing at scheduled times.
 No data is sold or shared with third parties, and Pinterest data is not used for advertising or for training AI models.
 Access can be revoked at any time from the Pinterest account settings. Contact: via the operator's Pinterest profile above.</p>
 </body>
